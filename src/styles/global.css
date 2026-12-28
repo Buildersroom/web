@@ -26,26 +26,35 @@
     --radius-28: 1.75rem; /* 28px */
     --radius-pill: 62.4375rem; /* 999px */
 
+    --section-gap: 7.5rem; /* 120px */
+
     --grid-gap-sm: 1.5rem; /* 24px */
     --grid-gap-md: 3.5rem; /* 56px */
     --grid-gap-lg: 4.5rem; /* 72px */
 
-    --line-height-2xs: 1.21875rem; /* 19.5px */
     --line-height-xs: 1.25rem; /* 20px */
+    --line-height-2xs: 1.21875rem; /* 19.5px */
+    --line-height-3xs: 1.05rem; /* 16.8px */
     --line-height-sm: 1.3125rem; /* 21px */
     --line-height-md: 1.546875rem; /* 24.75px */
     --line-height-lg: 1.6rem; /* 25.6px */
     --line-height-xl: 1.725rem; /* 27.6px */
-    --line-height-2xl: 3.18rem; /* 50.88px */
-    --line-height-3xl: 3.4125rem; /* 54.6px */
-    --line-height-4xl: 4.08rem; /* 65.28px */
-    --line-height-5xl: 4.25rem; /* 68px */
-    --line-height-6xl: 6.18625rem; /* 98.98px */
+    --line-height-2xl: 1.903125rem; /* 30.45px  */
+    --line-height-3xl: 3.18rem; /* 50.88px */
+    --line-height-4xl: 3.4125rem; /* 54.6px */
+    --line-height-5xl: 4.08rem; /* 65.28px */
+    --line-height-6xl: 4.25rem; /* 68px */
+    --line-height-7xl: 6.18625rem; /* 98.98px */
+
+    --letter-spacing-xs: 0.105rem; /* 1.68px */
 
     --font-size-display: 6rem; /* 96px */
     --font-size-heading: 4.25rem; /* 68px */
     --font-size-title: 2.33rem; /* 37.28px */
+    --font-size-title-lg: 3.25rem; /* 52px */
     --font-size-subtitle: 1.35rem; /* 21.6px */
+    --font-size-subtitle-md: 1rem; /* 16px */
+    --font-size-subtitle-xs: 0.75rem; /* 12px */
     --font-size-body-lg: 1.25rem; /* 20px */
     --font-size-body: 1.125rem; /* 18px */
     --font-size-caption: 0.855rem; /* 13.68px */
@@ -68,6 +77,7 @@
     body {
         font-family: var(--font-inter);
         color: var(--foreground);
+        background: var(--gray-light);
     }    
 }
 
@@ -95,6 +105,7 @@
     --spacing-grid-md: var(--grid-gap-md);
     --spacing-grid-lg: var(--grid-gap-lg);
     --spacing-navbar: var(--navbar-height);
+    --spacing-section: var(--section-gap);
 
     --radius-20: var(--radius-20);
     --radius-24: var(--radius-24);
@@ -107,13 +118,17 @@
     --text-display: var(--font-size-display);
     --text-heading: var(--font-size-heading);
     --text-title: var(--font-size-title);
+    --text-title-lg: var(--font-size-title-lg);
     --text-subtitle: var(--font-size-subtitle);
+    --text-subtitle-md: var(--font-size-subtitle-md);
+    --text-subtitle-xs: var(--font-size-subtitle-xs);
     --text-body-lg: var(--font-size-body-lg);
     --text-body: var(--font-size-body);
     --text-caption: var(--font-size-caption);
 
-    --leading-2xs: var(--line-height-2xs);
     --leading-xs: var(--line-height-xs);
+    --leading-2xs: var(--line-height-2xs);
+    --leading-3xs: var(--line-height-3xs);
     --leading-sm: var(--line-height-sm);
     --leading-md: var(--line-height-md);
     --leading-lg: var(--line-height-lg);
@@ -123,6 +138,9 @@
     --leading-4xl: var(--line-height-4xl);
     --leading-5xl: var(--line-height-5xl);
     --leading-6xl: var(--line-height-6xl);
+    --leading-7xl: var(--line-height-7xl);
+
+    --tracking-xs: var(--letter-spacing-xs);
 }
 
 @layer components {
