@@ -1,3 +1,4 @@
+import { MotionCard } from "@/components/common/MotionCard";
 import type { PreviewSectionProps } from "@/types/sections";
 import { SolarIcon } from "@/components/icons/SolarIcon";
 import { useState } from "react";
@@ -26,12 +27,12 @@ export function StoryGrid({ full = false }: PreviewSectionProps) {
                     {stories
                         .filter(([, category]) => !filter || category === filter)
                         .map(([photo, category, title, name]) => (
-                            <article key={photo}>
+                            <MotionCard key={photo}>
                                 <Photo name={photo} />
                                 <small>{category}</small>
                                 <h3>{title}</h3>
                                 <p>{name}</p>
-                            </article>
+                            </MotionCard>
                         ))}
                 </div>
             </Section>
@@ -40,7 +41,7 @@ export function StoryGrid({ full = false }: PreviewSectionProps) {
                     <small>Explore</small>
                     <div className="filters">
                         {stories.map(([photo, tag]) => (
-                            <Link
+                            <MotionCard
                                 key={tag}
                                 to="#latest"
                                 aria-current={filter === tag}
@@ -51,7 +52,7 @@ export function StoryGrid({ full = false }: PreviewSectionProps) {
                                 onClick={() => setFilter(filter === tag ? "" : tag)}
                             >
                                 {tag} <SolarIcon name="arrow-right-up" />
-                            </Link>
+                            </MotionCard>
                         ))}
                     </div>
                     {filter && (

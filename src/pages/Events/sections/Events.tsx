@@ -1,3 +1,4 @@
+import { MotionCard } from "@/components/common/MotionCard";
 import type { PreviewSectionProps } from "@/types/sections";
 import { SolarIcon } from "@/components/icons/SolarIcon";
 import { Link, useSearchParams } from "react-router";
@@ -31,7 +32,7 @@ export function Events({ full = false }: PreviewSectionProps) {
                 </div>
                 <div className="tiles">
                     {events.map(([image, title, body], i) => (
-                        <article key={title}>
+                        <MotionCard key={title}>
                             <Photo name={image} />
                             <div>
                                 <small>{i === 2 ? "Past edition" : "Upcoming · Date TBA"}</small>
@@ -45,7 +46,7 @@ export function Events({ full = false }: PreviewSectionProps) {
                                     <SolarIcon name="arrow-right" />
                                 </Link>
                             </div>
-                        </article>
+                        </MotionCard>
                     ))}
                 </div>
             </Section>

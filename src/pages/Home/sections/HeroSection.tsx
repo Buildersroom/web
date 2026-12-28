@@ -1,3 +1,5 @@
+import * as m from "motion/react-m";
+import { heroEntrance } from "@/lib/motion";
 import { SolarIcon } from "@/components/icons/SolarIcon";
 import ArrowRightOutline from "@/components/icons/ArrowRightOutline";
 import { Container } from "@/layouts/Container";
@@ -9,7 +11,7 @@ export function HeroSection() {
         <section className="landing-hero flex flex-col justify-between">
             <Container>
                 <div className="home-hero">
-                    <div>
+                    <m.div {...heroEntrance}>
                         {/* header text */}
                         <div>
                             <h1 className="font-grotesque text-display font-bold leading-7xl">
@@ -22,7 +24,11 @@ export function HeroSection() {
                         </div>
 
                         {/* header cta */}
-                        <div className="mt-8 actions">
+                        <m.div
+                            className="mt-8 actions"
+                            {...heroEntrance}
+                            transition={{ ...heroEntrance.transition, delay: 0.09 }}
+                        >
                             <ButtonLink to="/events#join">
                                 <SolarIcon
                                     name="user-plus"
@@ -34,8 +40,8 @@ export function HeroSection() {
                                 <span>Join the community</span>
                                 <ArrowRightOutline width="1.2em" height="1.2em" />
                             </ButtonLink>
-                        </div>
-                    </div>
+                        </m.div>
+                    </m.div>
 
                     <div className="hero-map">
                         <img src={Map} alt="" />

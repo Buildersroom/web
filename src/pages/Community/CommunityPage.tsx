@@ -1,3 +1,4 @@
+import { MotionCard } from "@/components/common/MotionCard";
 import { SolarIcon } from "@/components/icons/SolarIcon";
 import { Link } from "react-router";
 import { Section, Photo, Hero, FAQ } from "@/components/common";
@@ -39,7 +40,7 @@ export function CommunityPage() {
                 </h2>
                 <div className="tiles">
                     {["Founder Roundtable", "Founder Clinic", "Town Hall & AMA"].map((title, i) => (
-                        <article key={title}>
+                        <MotionCard key={title}>
                             <Photo name={["meeting", "clinic", "townhall"][i]} />
                             <div>
                                 <h3>{title}</h3>
@@ -48,7 +49,7 @@ export function CommunityPage() {
                                     Register now <SolarIcon name="arrow-right" />
                                 </Link>
                             </div>
-                        </article>
+                        </MotionCard>
                     ))}
                 </div>
             </Section>
@@ -78,7 +79,7 @@ export function CommunityPage() {
                 </div>
                 <div className="tiles">
                     {opportunities.map(([image, title, body]) => (
-                        <article key={title}>
+                        <MotionCard key={title}>
                             <Photo name={image} />
                             <div>
                                 <h3>{title}</h3>
@@ -87,7 +88,7 @@ export function CommunityPage() {
                                     Get in the room <SolarIcon name="arrow-right" />
                                 </Link>
                             </div>
-                        </article>
+                        </MotionCard>
                     ))}
                 </div>
             </Section>

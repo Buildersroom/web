@@ -30,3 +30,10 @@ export interface PhotoProps {
 export interface SeoProps {
     pathname: string;
 }
+
+export interface MotionCardProps extends Pick<
+    LinkProps,
+    "children" | "className" | "style" | "aria-current" | "onClick"
+> {
+    to?: LinkProps["to"];
+}

@@ -1,3 +1,4 @@
+import { MotionCard } from "@/components/common/MotionCard";
 import { SolarIcon } from "@/components/icons/SolarIcon";
 import { Link, useSearchParams } from "react-router";
 import { Section, Hero } from "@/components/common";
@@ -39,7 +40,7 @@ export function PartnerPage() {
             <Section tone="sand">
                 <div className="features">
                     {partnerships.map(([icon, title, body], i) => (
-                        <Link key={title} to={"?type=" + i + "#request"}>
+                        <MotionCard key={title} to={"?type=" + i + "#request"}>
                             <b>
                                 <SolarIcon name={icon} />
                             </b>
@@ -48,7 +49,7 @@ export function PartnerPage() {
                             <span>
                                 <SolarIcon name="arrow-right-up" />
                             </span>
-                        </Link>
+                        </MotionCard>
                     ))}
                 </div>
             </Section>

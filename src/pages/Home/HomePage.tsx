@@ -1,5 +1,5 @@
+import { MotionCard } from "@/components/common/MotionCard";
 import { SolarIcon } from "@/components/icons/SolarIcon";
-import { Link } from "react-router";
 import { Newsletter } from "@/features/forms";
 import { Section, FAQ, Photo } from "@/components/common";
 import { Events } from "../Events/sections/Events";
@@ -37,14 +37,14 @@ export function HomePage() {
                         ],
                         ["campus-team", "TBR Campus", "Start building your future early.", "/campus"],
                     ].map(([image, title, body, to]) => (
-                        <Link key={title} to={to}>
+                        <MotionCard key={title} to={to}>
                             <Photo name={image} />
                             <h3>{title}</h3>
                             <p>{body}</p>
                             <span>
                                 <SolarIcon name="arrow-right" />
                             </span>
-                        </Link>
+                        </MotionCard>
                     ))}
                 </div>
             </Section>

@@ -1,3 +1,5 @@
+import { CampusVision } from "./components/CampusVision";
+import { MotionCard } from "@/components/common/MotionCard";
 import { SolarIcon } from "@/components/icons/SolarIcon";
 import { Link, useSearchParams } from "react-router";
 import { Section, Photo, Hero, FAQ } from "@/components/common";
@@ -53,17 +55,18 @@ export function CampusPage() {
                 </div>
                 <div className="features campus-grid">
                     {activities.map(([icon, title, body]) => (
-                        <article key={title}>
+                        <MotionCard key={title}>
                             <b>
                                 <SolarIcon name={icon} />
                             </b>
                             <h3>{title}</h3>
                             <p>{body}</p>
-                        </article>
+                        </MotionCard>
                     ))}
                 </div>
             </Section>
-            <Section tone="atlas" id="tour">
+            <Section id="tour">
+                <small>TBR Campus tour</small>
                 <div className="split">
                     <h2>Where should the Room go next?</h2>
                     <p>
@@ -72,20 +75,20 @@ export function CampusPage() {
                     </p>
                 </div>
                 <div className="choice">
-                    <Link to="?action=nominate#request">
+                    <MotionCard to="?action=nominate#request">
                         <small>Nominate your school</small>
                         <h3>Put your campus on our radar.</h3>
                         <span className="pill dark">
                             Nominate <SolarIcon name="arrow-right" />
                         </span>
-                    </Link>
-                    <Link to="?action=apply#request">
+                    </MotionCard>
+                    <MotionCard to="?action=apply#request">
                         <small>Become a campus representative</small>
                         <h3>Help bring the Room to your campus.</h3>
                         <span className="pill">
                             Apply <SolarIcon name="arrow-right" />
                         </span>
-                    </Link>
+                    </MotionCard>
                 </div>
             </Section>
             {action && (
@@ -101,14 +104,7 @@ export function CampusPage() {
                     />
                 </Section>
             )}
-            <Section id="vision">
-                <div className="vision">
-                    <p>The vision.</p>
-                    <strong>54</strong>
-                    <h3>Countries</h3>
-                    <p>Starting with one campus. Growing into a continent.</p>
-                </div>
-            </Section>
+            <CampusVision />
             <FAQ page="campus" />
         </>
     );
