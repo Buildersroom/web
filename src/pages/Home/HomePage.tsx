@@ -4,11 +4,19 @@ import { Container } from "@/layouts/Container";
 import { Link } from "react-router";
 import Map from '@/assets/images/hero-map.png';
 
+const marqueeTopics = [
+    "Entrepreneurship & Economic Growth",
+    "Skills & Human Capital",
+    "Innovation & Problem Solving",
+    "Access & Inclusion",
+    "Pan-African Collaboration",
+];
+
 export function HomePage() {
     return (
         <>
             <section 
-                className="landing-hero pt-navbar flex items-center"
+                className="landing-hero pt-navbar flex flex-col justify-between"
             >
                 <Container>
                     <div className="grid grid-cols-[60%_40%] pt-navbar gap-3">
@@ -39,11 +47,18 @@ export function HomePage() {
                             </div>
                         </div>
                     </div>
-
-                    {/* marquee */}
-                    <div>
-                    </div>
                 </Container>
+
+                {/* marquee */}
+                <div className="marquee w-full h-[6.92rem] shadow-[0px_-34px_44px_0px_white]">
+                    {[0, 1].map(copy => (
+                        <ul key={copy} aria-hidden={copy === 1}>
+                            {marqueeTopics.map(topic => (
+                                <li key={topic}>{topic}</li>
+                            ))}
+                        </ul>
+                    ))}
+                </div>
             </section>
         </>
     )

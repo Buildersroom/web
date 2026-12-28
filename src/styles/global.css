@@ -145,3 +145,50 @@
     background-position: center;
     background-repeat: no-repeat;
 }
+
+.marquee {
+    display: flex;
+    overflow: hidden;
+
+    & > ul {
+        display: flex;
+        flex: none;
+        width: max-content;
+        min-width: 100%;
+        animation: marquee 20s linear infinite;
+    }
+
+    & li {
+        display: flex;
+        flex-grow: 1;
+        align-items: center;
+        justify-content: space-around;
+        white-space: nowrap;
+        gap: 1rem;
+        padding-inline: 0.5rem;
+
+        &::after {
+            content: "";
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: var(--brand-yellow);
+            transform: rotate(45deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        overflow-x: auto;
+
+        & > ul {
+            animation: none;
+        }
+
+        & > ul[aria-hidden="true"] {
+            display: none;
+        }
+    }
+}
+
+@keyframes marquee {
+    to { transform: translateX(-100%); }
+}
