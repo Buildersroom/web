@@ -1,67 +1,79 @@
-import { NavLink, useMatches } from "react-router";
-import { Container } from "../../layouts/Container";
+import { SolarIcon } from "@/components/icons/SolarIcon";
+import { Link, NavLink, useLocation } from "react-router";
+import { useRef, useState } from "react";
+import { useScroll, useTransform, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import ArrowRightOutline from "../icons/ArrowRightOutline";
 
 const navLinks = [
-    { label: "Home", path: "/" },
-    { label: "Communities", path: "/communities" },
-    { label: "Stories", path: "/stories" },
-    { label: "Cohort & Events", path: "/events" },
-    { label: "Campus", path: "/campus" },
+    ["Home", "/"],
+    ["Community", "/communities"],
+    ["Stories", "/stories"],
+    ["Cohorts & Events", "/events"],
+    ["Campus", "/campus"],
 ];
 
-const navbarVariants = {
-    transparent: "fixed bg-transparent",
-    solid: "sticky bg-green-white",
-};
-
-type NavbarVariant = keyof typeof navbarVariants;
-interface RouteVariant {
-    variant: NavbarVariant;
-}
-
 export function Navbar() {
-    const matches = useMatches();
-    const match = matches[matches.length - 1];
-    const handle = match.handle as RouteVariant | undefined;
-    const variant = handle?.variant ?? 'solid';
+    const { pathname } = useLocation();
+    const [open, setOpen] = useState(false);
+    const toggle = useRef<HTMLButtonElement>(null);
+    const { scrollY } = useScroll();
+    const reduced = useReducedMotion();
+    const height = useTransform(scrollY, [0, 120], [72, 80]);
+    const shadow = useTransform(scrollY, [0, 90], ["0 4px 20px #00000000", "0 4px 20px #00000015"]);
+    const tint = useTransform(
+        scrollY,
+        [0, 90],
+        [pathname === "/" ? "rgba(255,255,255,0)" : "rgba(255,255,255,1)", "rgba(255,255,255,.86)"],
+    );
 
     return (
-        <nav className={`h-navbar w-full top-0 left-0 z-100 ${navbarVariants[variant]}`}>
-            <Container className="h-full relative">
-                <div className="h-full flex items-center justify-between">
-                    <h4 className="text-brand-green text-body-lg font-grotesque font-[800] leading-xs">TBR.</h4>
-
-                    <ul className="flex items-center gap-[.25rem] bg-white/70 h-[2.8rem] rounded-pill p-4 px-2 backdrop-blur-lg text-caption drop-shadow-xs">
-                        {navLinks.map((link) => (
-                            <li key={link.path}>
-                                <NavLink
-                                    to={link.path}
-                                    end={link.path === "/"}
-                                    className={({ isActive }) =>
-                                        `rounded-pill px-4 py-2 transition-colors duration-200 ${
-                                            isActive
-                                                ? "bg-foreground font-semibold text-white"
-                                                : "text-foreground hover:text-foreground"
-                                        }`
-                                    }
-                                >
-                                    {link.label}
-                                </NavLink>
-                            </li>
-                        ))}
-                    </ul>
-
-                    <div className='flex gap-[.5rem]'>
-                        <NavLink to='/' className='btn-link bg-white border-gray'>Partner with us</NavLink>
-                        <NavLink to='/' className='btn-link bg-primary border-transparent flex items-center gap-2 group'>
-                            <span>Join Next Cohort</span>
-                            <ArrowRightOutline className="group-hover:translate-x-1 duration-250" width="1rem" height="1rem" />
+        <m.header
+            className="site-header"
+            style={{
+                height: reduced ? 72 : height,
+                boxShadow: shadow,
+                backgroundColor: open ? "white" : tint,
+            }}
+            onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                    setOpen(false);
+                    toggle.current?.focus();
+                }
+            }}
+            onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+            }}
+        >
+            <Link className="logo" to="/" aria-label="The Builders Room home">
+                TBR.
+            </Link>
+            <button
+                ref={toggle}
+                className="menu-toggle"
+                aria-expanded={open}
+                aria-controls="navigation"
+                onClick={() => setOpen(!open)}
+            >
+                {open ? "Close" : "Menu"} <SolarIcon name={open ? "close" : "hamburger-menu"} />
+            </button>
+            <nav id="navigation" className={open ? "expanded" : ""} aria-label="Main">
+                <div className="nav-links">
+                    {navLinks.map(([label, path]) => (
+                        <NavLink key={path} to={path}>
+                            {label}
                         </NavLink>
-                    </div>
+                    ))}
                 </div>
-            </Container>
-        </nav>
-    )
+                <div className="actions">
+                    <Link to="/partner" className="pill outline-btn">
+                        Partner with us
+                    </Link>
+                    <Link to="/events#join" className="pill">
+                        Join next cohort <ArrowRightOutline />
+                    </Link>
+                </div>
+            </nav>
+        </m.header>
+    );
 }
-

@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 *.md
+# Local environment settings
+.env
+.env.*
+!.env.example

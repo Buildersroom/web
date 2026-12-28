@@ -1,8 +1,10 @@
-import BenefitImage1 from '@/assets/images/benefit__1.png';
-import BenefitImage2 from '@/assets/images/benefit__2.png';
-import BenefitImage3 from '@/assets/images/benefit__3.png';
+import type { SolarIconName } from "@/components/icons/SolarIcon";
+import BenefitImage1 from "@/assets/images/benefit__1.png";
+import BenefitImage2 from "@/assets/images/benefit__2.png";
+import BenefitImage3 from "@/assets/images/benefit__3.png";
 
 export interface Benefit {
+    icon: SolarIconName;
     title: string;
     subtitle: string;
     direction: string;
@@ -15,21 +17,24 @@ export const benefits: Benefit[] = [
         title: "Too much information",
         subtitle: "But not enough clarity",
         direction: "See the cohorts",
+        icon: "layers",
         image: BenefitImage1,
-        link: "/"
+        link: "/events",
     },
     {
         title: "The right people",
         subtitle: "Aren't always within reach",
         direction: "Meet the community",
+        icon: "users-group-rounded",
         image: BenefitImage2,
-        link: "/"
+        link: "/communities",
     },
     {
-        title: "Opportunities Exists",
+        title: "Opportunities exist",
         subtitle: "Access is the problem",
+        icon: "compass",
         image: BenefitImage3,
         direction: "See opportunities",
-        link: "/"
-    }
+        link: "/communities#opportunities",
+    },
 ];

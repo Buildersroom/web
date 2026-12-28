@@ -1,15 +1,16 @@
 @import "tailwindcss";
+@import "./site.css";
 
 :root {
-    --brand-yellow: #F5B912;
-    --brand-yellow-light: #FFC82E;
-    --brand-green: #0C410A;
+    --brand-yellow: #f5b912;
+    --brand-yellow-light: #ffc82e;
+    --brand-green: #0c410a;
 
     --white: #ffffff;
-    --green-white: #F3F5EF;
+    --green-white: #f3f5ef;
     --black: #000000;
-    --gray: #D7D5CC;
-    --gray-light: #FBFBF9;
+    --gray: #d7d5cc;
+    --gray-light: #fbfbf9;
 
     --primary: var(--brand-yellow);
     --primary-hover: var(--brand-yellow-light);
@@ -26,7 +27,7 @@
     --radius-28: 1.75rem; /* 28px */
     --radius-pill: 62.4375rem; /* 999px */
 
-    --section-gap: 7.5rem; /* 120px */
+    --section-gap: clamp(3.5rem, 7.4vw, 7.5rem); /* 120px */
 
     --grid-gap-sm: 1.5rem; /* 24px */
     --grid-gap-md: 3.5rem; /* 56px */
@@ -48,11 +49,11 @@
 
     --letter-spacing-xs: 0.105rem; /* 1.68px */
 
-    --font-size-display: 6rem; /* 96px */
-    --font-size-heading: 4.25rem; /* 68px */
+    --font-size-display: clamp(2.5rem, 6.2vw, 6rem); /* 96px */
+    --font-size-heading: clamp(2rem, 4.5vw, 4.25rem); /* 68px */
     --font-size-title: 2.33rem; /* 37.28px */
-    --font-size-title-lg: 3.25rem; /* 52px */
-    --font-size-subtitle: 1.35rem; /* 21.6px */
+    --font-size-title-lg: clamp(2rem, 3.45vw, 3.25rem); /* 52px */
+    --font-size-subtitle: clamp(1rem, 1.42vw, 1.35rem); /* 21.6px */
     --font-size-subtitle-md: 1rem; /* 16px */
     --font-size-subtitle-xs: 0.75rem; /* 12px */
     --font-size-body-lg: 1.25rem; /* 20px */
@@ -78,7 +79,7 @@
         font-family: var(--font-inter);
         color: var(--foreground);
         background: var(--gray-light);
-    }    
+    }
 }
 
 @theme inline {
@@ -158,10 +159,11 @@
     min-height: 100vh;
     min-height: 100dvh;
     background-color: var(--gray-light);
-    background-image: url('../assets/images/hero.png');
+    background-image: url("../assets/images/hero.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 .marquee {
@@ -208,5 +210,7 @@
 }
 
 @keyframes marquee {
-    to { transform: translateX(-100%); }
+    to {
+        transform: translateX(-100%);
+    }
 }
