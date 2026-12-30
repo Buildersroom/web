@@ -7,7 +7,7 @@ export async function submitForm({ type, kind, data }: FormSubmission) {
     if (photo instanceof File && !photo.name) data.delete("photo");
     const result = schemas[type].safeParse(Object.fromEntries(data));
     if (!result.success) throw new Error(result.error.issues[0].message);
-    const endpoint = import.meta.env.VITE_BACKEND_FORM_SUBMISSION_URL;
+    const endpoint = import.meta.env.VITE_BACKEND_URL;
     if (!endpoint) throw new Error("Submissions are unavailable right now. Please try again later.");
     const body = new FormData();
     body.set("form", kind);
