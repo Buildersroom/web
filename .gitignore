@@ -24,7 +24,14 @@ dist-ssr
 *.sw?
 
 *.md
+!/admin-implementation.md
+!/admin-structure.md
+!/admin-api-contracts.md
+!/admin-dependencies.md
 # Local environment settings
 .env
 .env.*
 !.env.example
+
+/test-results/
+/playwright-report/

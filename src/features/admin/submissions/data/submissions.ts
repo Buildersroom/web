@@ -1,0 +1,51 @@
+import type { Entry } from "../types";
+export const submissions: Entry[] = [
+    [
+        "Chumaka Ere",
+        "Canvine",
+        "Nigeria",
+        "We connect independent shops with nearby suppliers.",
+        "Our first deliveries went out by bicycle.",
+    ],
+    [
+        "David Ayo",
+        "Fieldwork",
+        "Nigeria",
+        "We build crop planning tools for small farms.",
+        "Our first trial was on my family farm.",
+    ],
+    [
+        "Aisha Bello",
+        "LearnLink",
+        "Ghana",
+        "We make offline lessons for rural schools.",
+        "Our first classroom had one computer.",
+    ],
+    [
+        "Zoe Kamau",
+        "Loop",
+        "Kenya",
+        "We turn packaging waste into reusable containers.",
+        "A local market became our first collection point.",
+    ],
+    [
+        "Mina Kofi",
+        "Relay",
+        "Ghana",
+        "We help clinics share equipment.",
+        "We started with a single borrowed van.",
+    ],
+].map(([name, company, country, project, journey], i) => ({
+    id: "s" + i,
+    name,
+    company,
+    country,
+    project,
+    journey,
+    role: "Founder",
+    email: "founder" + i + "@example.com",
+    website: "https://example.com",
+    summary: "I want to share how we started " + company + " and found our first partners.",
+    status: i === 4 ? "Reviewing" : "New",
+    date: Date.now() - i * 86400000,
+}));

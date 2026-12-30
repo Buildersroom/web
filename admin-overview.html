@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TBR · Overview design study</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f6f1;
+      color: #171916;
+      font: 15px/1.5 system-ui;
+    }
+    aside {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 212px;
+      background: #0c410a;
+      color: white;
+      padding: 26px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    aside strong {
+      font-size: 24px;
+      margin-left: 12px;
+    }
+    small {
+      color: #f5b912;
+      letter-spacing: 2px;
+      font-size: 10px;
+      margin: 0 12px 30px;
+    }
+    aside span,
+    .active,
+    button,
+    select {
+      padding: 10px 16px;
+      border-radius: 26px;
+    }
+    .active,
+    button[aria-pressed="true"] {
+      background: #f5b912;
+      color: #103809;
+      font-weight: bold;
+    }
+    main {
+      margin-left: 212px;
+      padding: 20px clamp(16px, 4vw, 68px) 48px;
+      max-width: 1540px;
+    }
+    header,
+    section,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      font-size: 13px;
+      color: #53584f;
+    }
+    header span,
+    .pill {
+      background: white;
+      border-radius: 30px;
+      padding: 10px 18px;
+    }
+    section {
+      margin: 36px 0 24px;
+    }
+    h1,
+    h2,
+    b {
+      font-family: "Bricolage Grotesque", system-ui;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 38px);
+    }
+    h2 {
+      font-size: 19px;
+      margin-bottom: 16px;
+    }
+    .pill,
+    article:first-child,
+    button[aria-pressed="true"] {
+      background: #0c410a;
+      color: white;
+    }
+    .grid,
+    .stats {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 18px;
+    }
+    article,
+    .panel {
+      background: white;
+      padding: 22px;
+      border-radius: 20px;
+      box-shadow: 0 4px 16px #3029110a;
+    }
+    article b {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+    article:first-child b {
+      color: #ffc82e;
+    }
+    button {
+      font: inherit;
+      font-size: 13px;
+      border: 0;
+      cursor: pointer;
+      background: #f4f3ed;
+    }
+    .chart {
+      height: 160px;
+      display: flex;
+      align-items: end;
+      justify-content: space-around;
+      background: repeating-linear-gradient(to top, #edece6 0 1px, transparent 1px 40px);
+      margin: 24px 0 36px;
+    }
+    .bar {
+      width: 8%;
+      background: #196b39;
+      position: relative;
+      border-radius: 6px 6px 0 0;
+    }
+    .bar span,
+    .bar em {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font: 12px system-ui;
+      bottom: -24px;
+    }
+    .bar em {
+      bottom: 100%;
+      padding-bottom: 4px;
+    }
+    .row {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+    .row:last-child {
+      border: 0;
+    }
+    .row span,
+    footer {
+      font-size: 13px;
+      color: #65685e;
+    }
+    progress {
+      accent-color: #176232;
+      width: 45%;
+      margin-left: auto;
+    }
+    footer {
+      padding-top: 22px;
+    }
+    @media (max-width: 1050px) {
+      aside {
+        display: none;
+      }
+      main {
+        margin: 0;
+      }
+      header:before {
+        content: "☰  TBR.";
+        font-weight: bold;
+      }
+    }
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid,
+      .stats {
+        gap: 12px;
+      }
+      article,
+      .panel {
+        padding: 16px;
+      }
+      section {
+        align-items: start;
+        flex-direction: column;
+        margin: 24px 0 16px;
+      }
+      header span {
+        display: none;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+      article {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <aside>
+    <strong>TBR.</strong><small>STORIES DASHBOARD</small><span class="active">Overview</span
+    ><span>Stories</span><span>Submissions · 4</span><span>Nominations · 1</span><span>Categories</span
+    ><span>Comments</span><span style="margin-top: auto">Settings</span><span>View website ↗</span
+    ><span>Sign out</span>
+  </aside>
+  <main>
+    <header><span>⌕　 Search stories, people or keywords</span>Sarah · Editor</header>
+    <section>
+      <div>
+        <h1>Good afternoon, Sarah.</h1>
+        Here’s what’s happening with TBR Stories.
+      </div>
+      <div class="pill">＋ Create Story</div>
+    </section>
+    <div class="stats">
+      <article><b>48</b>Published stories</article>
+      <article><b>6</b>Drafts</article>
+      <article><b>2</b>In review</article>
+      <article><b>4</b>New submissions</article>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h2>Stories published</h2>
+        <button aria-pressed="true">7 days</button> <button aria-pressed="false">4 weeks</button>
+        <button aria-pressed="false">6 months</button>
+        <div class="chart" aria-live="polite"></div>
+      </div>
+      <div class="panel">
+        <h2>Published by category</h2>
+        All 48 published stories
+        <div class="row">Journeys <progress value="21" max="48"></progress>21</div>
+        <div class="row">People <progress value="14" max="48"></progress>14</div>
+        <div class="row">Ideas <progress value="8" max="48"></progress>8</div>
+        <div class="row">Impact <progress value="5" max="48"></progress>5</div>
+      </div>
+      <div class="panel">
+        <h2>Recent stories</h2>
+        <div class="row">Building community beyond borders<span>Published</span></div>
+        <div class="row">Turning local ideas into global products<span>In review</span></div>
+        <div class="row">From a small town to a global health platform<span>Draft</span></div>
+      </div>
+      <div class="panel">
+        <h2>Recent submissions</h2>
+        <div class="row">Chumaka Ere<span>Canvine</span></div>
+        <div class="row">Aisha Bello<span>LearnLink</span></div>
+        <div class="row">Nandi Dlamini<span>Kinship Labs</span></div>
+      </div>
+      <div class="panel">
+        <h2>Recent activity</h2>
+        <div class="row">Sarah published a story<span>2 hours ago</span></div>
+        <div class="row">New nomination received<span>Yesterday</span></div>
+      </div>
+    </div>
+    <footer>Overview concept · Sample data through 30 Sep · Only the chart controls are interactive.</footer>
+  </main>
+  <script>
+    const series = [
+      ["24 25 26 27 28 29 30", [1, 0, 2, 1, 3, 1, 2]],
+      ["3–9 10–16 17–23 24–30", [3, 5, 2, 10]],
+      ["Apr May Jun Jul Aug Sep", [3, 6, 4, 7, 8, 20]],
+    ];
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach(
+      (button, index) =>
+        (button.onclick = () => {
+          buttons.forEach((item) => item.setAttribute("aria-pressed", String(button === item)));
+          const [labels, values] = series[index];
+          document.querySelector(".chart").innerHTML = values
+            .map(
+              (n, i) =>
+                '<div class="bar" style="height:' +
+                (n * 85) / Math.max(...values) +
+                '%"><span>' +
+                labels.split(" ")[i] +
+                "</span><em>" +
+                n +
+                "</em></div>",
+            )
+            .join("");
+        }),
+    );
+    buttons[0].click();
+  </script>
+</html>
